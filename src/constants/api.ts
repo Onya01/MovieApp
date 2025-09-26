@@ -1,7 +1,7 @@
 // TMDb API Configuration
 // NOTE: In a production app, this should be stored in environment variables
 // IMPORTANT: You need to sign up at https://www.themoviedb.org/settings/api to get a free API key
-export const API_KEY = 'your_tmdb_api_key_here'; // Replace with your actual TMDb API key
+export const API_KEY = '0dbd6b8d3a6f3c15173d4443b8c27c26'; // Replace with your actual TMDb API key
 export const BASE_URL = 'https://api.themoviedb.org/3';
 export const IMAGE_BASE_URL = 'https://image.tmdb.org/t/p';
 export const YOUTUBE_BASE_URL = 'https://www.youtube.com/watch?v=';
