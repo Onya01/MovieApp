@@ -1,97 +1,192 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Movie App - React Native
 
-# Getting Started
+A modern, cross-platform Movie App built with React Native CLI, featuring movie browsing, search, favorites management, and dark mode support.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## ✨ Features
 
-## Step 1: Start Metro
+### Core Features
+- 🎬 **Browse Popular Movies** - Discover trending and popular movies
+- 🔍 **Search Movies** - Search for movies by title with debounced input
+- ❤️ **Favorites Management** - Save and manage your favorite movies locally
+- 📱 **Movie Details** - View comprehensive movie information including ratings, genres, and overview
+- 🎥 **Watch Trailers** - Direct links to YouTube trailers
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+### Technical Features
+- 🌙 **Dark Mode Support** - Toggle between light and dark themes
+- 📱 **Responsive Design** - Optimized for different screen sizes
+- ⚡ **Performance Optimized** - FlatList with pagination and pull-to-refresh
+- 🔄 **State Management** - Redux Toolkit for robust state management
+- 💾 **Offline Storage** - AsyncStorage for favorites and theme preferences
+- 🎨 **Material Design** - Modern UI with React Native Paper
+- 🔒 **TypeScript** - Fully typed for better development experience
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+## 🏗️ Tech Stack
 
-```sh
-# Using npm
-npm start
+- **React Native** - Cross-platform mobile framework
+- **TypeScript** - Static type checking
+- **Redux Toolkit** - State management
+- **React Navigation** - Navigation and routing
+- **React Native Paper** - Material Design components
+- **AsyncStorage** - Local data persistence
+- **Axios** - HTTP client for API requests
+- **TMDb API** - Movie data source
 
-# OR using Yarn
-yarn start
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js (>=18)
+- React Native CLI
+- iOS Simulator or Android Emulator
+- TMDb API Key (free from [TheMovieDB.org](https://www.themoviedb.org/settings/api))
+
+### Installation
+
+1. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+2. **iOS Setup** (if targeting iOS)
+   ```bash
+   cd ios && pod install && cd ..
+   ```
+
+3. **Configure API Key**
+   - Sign up at [TMDb API](https://www.themoviedb.org/settings/api)
+   - Get your free API key
+   - Update `src/constants/api.ts`:
+   ```typescript
+   export const API_KEY = 'your_actual_api_key_here';
+   ```
+
+### Running the App
+
+1. **Start Metro bundler**
+   ```bash
+   npx react-native start
+   ```
+
+2. **Run on iOS**
+   ```bash
+   npx react-native run-ios
+   ```
+
+3. **Run on Android**
+   ```bash
+   npx react-native run-android
+   ```
+
+## 📁 Project Structure
+
+```
+src/
+├── components/           # Reusable UI components
+│   ├── common/          # Common components (LoadingSpinner, ErrorMessage, etc.)
+│   └── MovieCard.tsx    # Movie card component
+├── constants/           # App constants and configuration
+│   └── api.ts          # API configuration and endpoints
+├── navigation/          # Navigation setup
+│   └── AppNavigator.tsx # Main navigation configuration
+├── screens/            # Screen components
+│   ├── HomeScreen.tsx       # Popular movies listing
+│   ├── SearchScreen.tsx     # Movie search functionality
+│   ├── FavoritesScreen.tsx  # Favorites management
+│   └── MovieDetailsScreen.tsx # Movie details view
+├── services/           # API services and utilities
+│   └── movieService.ts # TMDb API integration
+├── store/              # Redux store setup
+│   ├── slices/         # Redux slices
+│   │   ├── moviesSlice.ts    # Movies state management
+│   │   ├── favoritesSlice.ts # Favorites state management
+│   │   └── appSlice.ts       # App-level state (theme)
+│   └── index.ts        # Store configuration
+└── types/              # TypeScript type definitions
+    └── index.ts        # All app types and interfaces
 ```
 
-## Step 2: Build and run your app
+## 🏛️ Architecture
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+### State Management
+- **Redux Toolkit** for global state management
+- **AsyncStorage** for data persistence
+- **Slice-based architecture** for modular state management
 
-### Android
+### Navigation
+- **Stack Navigator** for main navigation flow
+- **Bottom Tab Navigator** for main app sections
+- **Type-safe navigation** with TypeScript
 
-```sh
-# Using npm
-npm run android
+### API Integration
+- **Axios** for HTTP requests
+- **Interceptors** for error handling
+- **Utility functions** for data formatting
 
-# OR using Yarn
-yarn android
-```
+### Component Architecture
+- **Functional components** with React hooks
+- **TypeScript interfaces** for prop typing
+- **Reusable components** for consistency
 
-### iOS
+## 🔧 Important Setup Note
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+**⚠️ REQUIRED: API Key Configuration**
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+Before running the app, you MUST obtain a free API key from The Movie Database (TMDb):
 
-```sh
-bundle install
-```
+1. Visit [https://www.themoviedb.org/settings/api](https://www.themoviedb.org/settings/api)
+2. Create a free account and request an API key
+3. Replace `'your_tmdb_api_key_here'` in `src/constants/api.ts` with your actual API key
 
-Then, and every time you update your native dependencies, run:
+Without a valid API key, the app will not be able to fetch movie data.
 
-```sh
-bundle exec pod install
-```
+## 🧪 Testing
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+The app includes comprehensive error handling:
+- Network error handling
+- API error responses
+- Loading states
+- Empty states
+- Retry mechanisms
 
-```sh
-# Using npm
-npm run ios
+## 🔮 Future Enhancements
 
-# OR using Yarn
-yarn ios
-```
+Potential improvements for the app:
+- User authentication and cloud sync
+- Movie recommendations
+- Offline movie caching
+- Social features (sharing, reviews)
+- Advanced filtering and sorting
+- Multi-language support
+- Push notifications for new releases
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+## 🐛 Troubleshooting
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+### Common Issues
 
-## Step 3: Modify your app
+1. **Metro bundler port in use**
+   ```bash
+   npx react-native start --reset-cache
+   ```
 
-Now that you have successfully run the app, let's make changes!
+2. **iOS build issues**
+   ```bash
+   cd ios && pod install && cd ..
+   ```
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+3. **Android build issues**
+   ```bash
+   cd android && ./gradlew clean && cd ..
+   ```
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+4. **API key not working**
+   - Ensure you've activated your TMDb API key
+   - Check that the key is correctly placed in `api.ts`
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+## 👨‍💻 Development
 
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+This app demonstrates:
+- Modern React Native development practices
+- Production-ready architecture patterns
+- Clean code and TypeScript usage
+- User experience best practices
+- Performance optimization techniques
